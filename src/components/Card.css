@@ -1,0 +1,40 @@
+.card {
+  padding: 2rem;
+}
+
+.card-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 2rem;
+  padding: 1rem;
+  justify-items: center;
+  align-items: center;
+}
+
+.card-content {
+  width: 220px;
+  height: 380px;
+  background-color: rgb(209, 209, 209);
+  padding: 1rem;
+  color: rgb(39, 39, 39);
+  border-radius: 1rem;
+  box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+
+  & button {
+    width: 100%;
+    padding: 0.5rem;
+    background-color: rgb(39, 39, 39);
+    color: white;
+    border: none;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+
+    &:hover {
+      background-color: rgb(51, 51, 51);
+    }
+  }
+}
