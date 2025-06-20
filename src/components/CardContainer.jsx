@@ -6,8 +6,7 @@ import { helpHttp } from "../helpers/helpHttp";
 
 const API_URL = "https://phone-specs-api.vercel.app/top-by-interest";
 
-export const CardContainer = () => {
-  const [data, setData] = useState([]);
+export const CardContainer = ({ data, setData }) => {
   const fetchApi = helpHttp();
 
   useEffect(() => {
@@ -26,19 +25,26 @@ export const CardContainer = () => {
         return Promise.all(
           phones.map((phone) => {
             return fetchApi.get(phone.detail).then((phoneData) => {
-              return {
-                name: phoneData.data.phone_name,
-                image: phoneData.data.phone_images[0],
-                brand: phoneData.data.brand,
-                releaseDate: phoneData.data.release_date,
-                detail: phone.detail,
-                slug: phone.slug,
-              };
+              try{
+                return {
+                  image: phoneData.data.phone_images[0],
+                  name: phoneData.data.phone_name,
+                  brand: phoneData.data.brand,
+                  releaseDate: phoneData.data.release_date,
+                  slug: phone.slug,
+                };
+              }catch(error){
+                return undefined; // Retornar undefined si hay un error
+              }
+
             });
           })
         );
       })
       .then((phonesList) => {
+        // Filtrar los teléfonos que no son undefined
+        // Esto es necesario porque algunos teléfonos pueden no tener detalles disponibles
+        phonesList = phonesList.filter((phone) => phone !== undefined);
         // Asignar la lista de teléfonos al estado
         setData(phonesList);
       })
@@ -57,7 +63,6 @@ export const CardContainer = () => {
             image={phone.image}
             brand={phone.brand}
             releaseDate={phone.releaseDate}
-            detail={phone.detail}
             slug={phone.slug}
           />
         ))

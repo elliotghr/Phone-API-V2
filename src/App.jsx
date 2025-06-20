@@ -4,8 +4,11 @@ import { Home } from "./pages/Home";
 import { TopInterest } from "./pages/TopInterest";
 import { About } from "./pages/About";
 import { DetailPhone } from "./pages/DetailPhone";
+import { useEffect, useState } from "react";
 
 function App() {
+  const [data, setData] = useState([]);
+
   return (
     <div>
       <BrowserRouter>
@@ -25,7 +28,7 @@ function App() {
             path="/top-interest"
             element={
               <>
-                <TopInterest></TopInterest>
+                <TopInterest data={data} setData={setData}></TopInterest>
               </>
             }
           />
