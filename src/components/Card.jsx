@@ -1,6 +1,12 @@
 import React from "react";
+import { useNavigate } from "react-router";
 
-export const Card = ({ name, image, brand, releaseDate }) => {
+export const Card = ({ name, image, brand, releaseDate, detail, slug }) => {
+  const navigate = useNavigate();
+  const handleClick = () => {
+    navigate(`/phone/${slug}`);
+  };
+
   return (
     <div className="card-content">
       <img
@@ -11,7 +17,7 @@ export const Card = ({ name, image, brand, releaseDate }) => {
       <h3>{name}</h3>
       <h4>{brand}</h4>
       <p>{releaseDate}</p>
-      <button>Ver</button>
+      <button onClick={handleClick}>Ver</button>
     </div>
   );
 };
