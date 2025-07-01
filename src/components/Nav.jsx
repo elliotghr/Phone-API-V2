@@ -3,8 +3,6 @@ import { NavLink } from "react-router-dom";
 import "./Nav.css";
 
 export const Nav = () => {
-
-
   return (
     <nav>
       <ul>
@@ -26,6 +24,16 @@ export const Nav = () => {
             }
           >
             Top by interest
+          </NavLink>
+        </li>
+        <li>
+          <NavLink
+            to="/brands"
+            className={({ isActive, isPending }) =>
+              isPending ? "pending" : isActive ? "active" : ""
+            }
+          >
+            Brands
           </NavLink>
         </li>
         <li>

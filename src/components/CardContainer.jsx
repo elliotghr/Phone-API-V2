@@ -15,6 +15,9 @@ export const CardContainer = ({ data, setData }) => {
       .then((res) => {
         // Verificar si la respuesta es correcta
         if (!res.err) {
+          if (res.data.phones.length === 0) {
+            throw new Error("No phones found in the response.");
+          }
           return res.data.phones;
         } else {
           throw new Error(`Error: ${res.statusText} (Status: ${res.status})`);

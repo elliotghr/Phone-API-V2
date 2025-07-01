@@ -1,0 +1,15 @@
+.brands-container {
+  padding: 1rem;
+}
+
+.brands-content {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: start;
+  align-items: start;
+  gap: 2rem;
+
+  & div {
+    padding: 1rem;
+  }
+}
