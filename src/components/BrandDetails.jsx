@@ -1,12 +1,18 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import { useParams } from "react-router";
 import { useEffectHook } from "../hooks/useEffectHook";
 import { Card } from "./Card";
 import "./Brands.css";
 import "./Card.css";
+import { Loader } from "./Loader";
 
 export const BrandDetails = () => {
   const [data, setData] = useState([]);
+  const [page, setPage] = useState(1); // Estado para la página actual
+  const [loading, setLoading] = useState(false); // Estado para el loading
+  const [stopIntersection, setStopIntersection] = useState(false); // Estado para detener la intersección
+  const intersectionRef = useRef(null); // Referencia para el elemento
+
   let { slug } = useParams();
 
   const API_URL = `https://phone-specs-api.vercel.app/brands/${slug}`;
@@ -15,6 +21,72 @@ export const BrandDetails = () => {
   useEffect(() => {
     if (response?.data?.phones) setData(response.data.phones);
   }, [response]);
+
+  useEffect(() => {
+    const handleIntersect = (entries, observer) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          console.log(page);
+          if (stopIntersection) {
+            observer.unobserve(intersectionRef.current); // Deja de observar si no hay más datos
+            return; // Detiene la intersección si no hay más datos
+          }
+
+          setLoading(true); // Activa el loading al iniciar la carga de más datos
+          fetch(
+            `https://phone-specs-api.vercel.app/brands/${slug}?page=${page + 1}`
+          )
+            .then((res) => {
+              return res.json();
+            })
+            .then((newData) => {
+              if (newData?.data?.phones && newData.data.phones.length != 0) {
+                setPage((prevPage) => prevPage + 1); // Incrementa la página
+                setData((prevData) => [...prevData, ...newData.data.phones]);
+              } else {
+                setStopIntersection(true); // Detiene la intersección si no hay más datos
+              }
+            })
+            .catch((error) => {
+              console.error("Error fetching more data:", error);
+            })
+            .finally(() => {
+              setLoading(false); // Desactiva el loading al finalizar la carga de datos
+            });
+        }
+      });
+    };
+
+    const options = {
+      root: null,
+      rootMargin: "200px",
+      threshold: 1.0,
+    };
+
+    const observer = new IntersectionObserver(handleIntersect, options);
+    if (intersectionRef.current) {
+      observer.observe(intersectionRef.current);
+    }
+
+    return () => {
+      if (intersectionRef.current) {
+        observer.unobserve(intersectionRef.current);
+      }
+    };
+  }, [page]);
+
+  const style = {
+    width: "100%",
+    height: "10px",
+  };
+
+  const style_loader = {
+    width: "100%",
+    height: "100%",
+    display: "flex",
+    justifyContent: "center",
+    alignItems: "center",
+  };
 
   return (
     <div>
@@ -29,7 +101,12 @@ export const BrandDetails = () => {
               slug={brand.slug}
             ></Card>
           ))}
+        <div style={style_loader}>
+          {loading && <Loader />}
+          {/* <Loader></Loader> */}
+        </div>
       </div>
+      <div ref={intersectionRef} style={style} className="intersection"></div>
     </div>
   );
 };

@@ -7,6 +7,7 @@ import { DetailPhone } from "./pages/DetailPhone";
 import { useState } from "react";
 import { Brands } from "./components/Brands";
 import { BrandDetails } from "./components/BrandDetails";
+import { LatestPhones } from "./pages/LatestPhones";
 
 function App() {
   const [data, setData] = useState([]);
@@ -18,54 +19,25 @@ function App() {
           <Nav />
         </header>
         <Routes>
-          <Route
-            path="/"
-            element={
-              <>
-                <Home></Home>
-              </>
-            }
-          />
+          <Route path="/" element={<Home></Home>} />
           <Route
             path="/top-interest"
-            element={
-              <>
-                <TopInterest data={data} setData={setData}></TopInterest>
-              </>
-            }
+            element={<TopInterest data={data} setData={setData}></TopInterest>}
           />
           <Route
-            path="/brands"
-            element={
-              <>
-                <Brands></Brands>
-              </>
-            }
-          ></Route>
+            path="/latest-phones"
+            element={<LatestPhones data={data} setData={setData}></LatestPhones>}
+          />
+          <Route path="/brands" element={<Brands></Brands>}></Route>
           <Route
             path="/brands/:slug"
-            element={
-              <>
-                <BrandDetails></BrandDetails>
-              </>
-            }
+            element={<BrandDetails></BrandDetails>}
           ></Route>
           <Route
             path="/phone/:slug"
-            element={
-              <>
-                <DetailPhone></DetailPhone>
-              </>
-            }
+            element={<DetailPhone></DetailPhone>}
           ></Route>
-          <Route
-            path="/about"
-            element={
-              <>
-                <About></About>
-              </>
-            }
-          />
+          <Route path="/about" element={<About></About>} />
           <Route path="*" element={<h1>About Section</h1>} />
         </Routes>
       </BrowserRouter>

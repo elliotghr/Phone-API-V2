@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { useEffectHook } from "../hooks/useEffectHook";
 import "./Brands.css";
+import { Loader } from "./Loader";
 
 export const Brands = () => {
   const [data, setData] = useState({});
@@ -35,20 +36,24 @@ export const Brands = () => {
       <h1>Brands</h1>
       <div className="brands-container">
         <div className="brands-content">
-          {Object.keys(data).map((key) => (
-            <div key={key}>
-              <h2>{key}</h2>
-              <ul>
-                {data[key].map((brand, index) => (
-                  <li key={index}>
-                    <Link to={`/brands/${brand.brand_slug}`}>
-                      <strong>{brand.brand_name}</strong>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+          {Object.keys(data).length > 0 ? (
+            Object.keys(data).map((key) => (
+              <div key={key}>
+                <h2>{key}</h2>
+                <ul>
+                  {data[key].map((brand, index) => (
+                    <li key={index}>
+                      <Link to={`/brands/${brand.brand_slug}`}>
+                        <strong>{brand.brand_name}</strong>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))
+          ) : (
+            <Loader></Loader>
+          )}
         </div>
       </div>
     </div>

@@ -38,6 +38,16 @@ export const Nav = () => {
         </li>
         <li>
           <NavLink
+            to="/latest-phones"
+            className={({ isActive, isPending }) =>
+              isPending ? "pending" : isActive ? "active" : ""
+            }
+          >
+            Latest Phones
+          </NavLink>
+        </li>
+        <li>
+          <NavLink
             to="/about"
             className={({ isActive, isPending }) =>
               isPending ? "pending" : isActive ? "active" : ""

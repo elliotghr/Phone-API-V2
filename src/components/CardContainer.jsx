@@ -3,32 +3,38 @@ import { Loader } from "./Loader";
 import { Card } from "./Card";
 import "./Card.css";
 import { helpHttp } from "../helpers/helpHttp";
+import { Message } from "./Message";
 
-const API_URL = "https://phone-specs-api.vercel.app/top-by-interest";
-
-export const CardContainer = ({ data, setData }) => {
+export const CardContainer = ({ data, setData, url }) => {
+  const [error, setError] = useState(null);
   const fetchApi = helpHttp();
 
   useEffect(() => {
     fetchApi
-      .get(API_URL)
+      .get(url)
       .then((res) => {
         // Verificar si la respuesta es correcta
-        if (!res.err) {
-          if (res.data.phones.length === 0) {
-            throw new Error("No phones found in the response.");
-          }
-          return res.data.phones;
-        } else {
-          throw new Error(`Error: ${res.statusText} (Status: ${res.status})`);
+        if (res.err) {
+          throw {
+            msg: res?.error || "No phones found or invalid response status",
+            bgColor: "#dc3545",
+          };
         }
+        // Verificar si la respuesta contiene datos de teléfonos
+        if (res.data.phones.length === 0 || !res.status) {
+          throw {
+            msg: res?.error || "No phones found or invalid response status",
+            bgColor: "#dc3545",
+          };
+        }
+        return res.data.phones;
       })
       .then((phones) => {
         // Crear una lista de promesas para obtener los detalles de cada teléfono
         return Promise.all(
           phones.map((phone) => {
             return fetchApi.get(phone.detail).then((phoneData) => {
-              try{
+              try {
                 return {
                   image: phoneData.data.phone_images[0],
                   name: phoneData.data.phone_name,
@@ -36,10 +42,9 @@ export const CardContainer = ({ data, setData }) => {
                   releaseDate: phoneData.data.release_date,
                   slug: phone.slug,
                 };
-              }catch(error){
+              } catch (error) {
                 return undefined; // Retornar undefined si hay un error
               }
-
             });
           })
         );
@@ -53,12 +58,15 @@ export const CardContainer = ({ data, setData }) => {
       })
       .catch((error) => {
         console.error("Error fetching data:", error);
+        setError(error);
       });
   }, []);
 
   return (
     <div className="card-container">
-      {data.length > 0 ? (
+      {error ? (
+        <Message msg={`Error: ${error.msg}`} bgColor={error.bgColor} />
+      ) : data.length > 0 ? (
         data.map((phone, index) => (
           <Card
             key={index}
@@ -70,7 +78,7 @@ export const CardContainer = ({ data, setData }) => {
           />
         ))
       ) : (
-        <Loader></Loader>
+        <Loader />
       )}
     </div>
   );
