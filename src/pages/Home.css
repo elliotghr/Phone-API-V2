@@ -1,0 +1,32 @@
+.home-content {
+  padding: 1rem;
+  display: grid;
+  grid-template-areas:
+    "phones recent"
+    "phones recent";
+  grid-template-columns: 1fr 35%;
+  gap: 2rem;
+}
+
+.recent-phones {
+  grid-area: recent;
+  justify-items: center;
+
+  & ul {
+    padding: 0;
+    margin: 0;
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: start;
+    align-items: center;
+
+    & li {
+      list-style: none;
+    }
+  }
+}
+
+.phone-content {
+  grid-area: phones;
+}

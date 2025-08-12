@@ -1,10 +1,13 @@
 import { CardContainer } from "../components/CardContainer";
 
-export const TopInterest = ({ data, setData }) => {
+export const TopInterest = ({ handleRecentPhones }) => {
   return (
     <>
       <h2>Top Interest Page</h2>
-      <CardContainer data={data} setData={setData} url={"https://phone-specs-api.vercel.app/top-by-interest"}></CardContainer>
+      <CardContainer
+        url={"https://phone-specs-api.vercel.app/top-by-interest"}
+        handleRecentPhones={handleRecentPhones}
+      ></CardContainer>
     </>
   );
 };

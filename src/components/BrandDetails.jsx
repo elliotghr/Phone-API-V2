@@ -2,16 +2,18 @@ import React, { useState, useRef, useEffect } from "react";
 import { useParams } from "react-router";
 import { useEffectHook } from "../hooks/useEffectHook";
 import { Card } from "./Card";
+import { helpHttp } from "../helpers/helpHttp";
+import { Loader } from "./Loader";
 import "./Brands.css";
 import "./Card.css";
-import { Loader } from "./Loader";
 
-export const BrandDetails = () => {
+export const BrandDetails = ({ handleRecentPhones }) => {
   const [data, setData] = useState([]);
   const [page, setPage] = useState(1); // Estado para la página actual
-  const [loading, setLoading] = useState(false); // Estado para el loading
+  const [loading, setLoading] = useState(true); // Estado para el loading
   const [stopIntersection, setStopIntersection] = useState(false); // Estado para detener la intersección
   const intersectionRef = useRef(null); // Referencia para el elemento
+  const fetchApi = helpHttp();
 
   let { slug } = useParams();
 
@@ -19,7 +21,26 @@ export const BrandDetails = () => {
   const response = useEffectHook(API_URL);
 
   useEffect(() => {
-    if (response?.data?.phones) setData(response.data.phones);
+    if (response?.data?.phones) {
+      // Crear una lista de promesas para obtener los detalles de cada teléfono
+      let phonesInfo = response.data.phones.map((phone) => {
+        return fetchApi.get(phone.detail).then((phoneData) => {
+          try {
+            return {
+              image: phoneData.data.phone_images[0],
+              name: phoneData.data.phone_name,
+              brand: phoneData.data.brand,
+              releaseDate: phoneData.data.release_date,
+              slug: phone.slug,
+            };
+          } catch (error) {
+            return undefined; // Retornar undefined si hay un error para filtrar después
+          }
+        });
+      });
+
+      Promise.all(phonesInfo).then((phonesList) => setData(phonesList));
+    }
   }, [response]);
 
   useEffect(() => {
@@ -96,15 +117,15 @@ export const BrandDetails = () => {
           data.map((brand, index) => (
             <Card
               key={index}
-              name={brand.phone_name}
+              name={brand.name}
               image={brand.image}
+              brand={brand.brand}
+              releaseDate={brand.releaseDate}
               slug={brand.slug}
+              handleRecentPhones={handleRecentPhones}
             ></Card>
           ))}
-        <div style={style_loader}>
-          {loading && <Loader />}
-          {/* <Loader></Loader> */}
-        </div>
+        <div style={style_loader}>{loading && <Loader />}</div>
       </div>
       <div ref={intersectionRef} style={style} className="intersection"></div>
     </div>

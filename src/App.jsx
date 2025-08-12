@@ -9,8 +9,28 @@ import { Brands } from "./components/Brands";
 import { BrandDetails } from "./components/BrandDetails";
 import { LatestPhones } from "./pages/LatestPhones";
 
+const recentPhonesInitial = localStorage.getItem("recentPhones")
+  ? JSON.parse(localStorage.getItem("recentPhones"))
+  : [];
+
 function App() {
-  const [data, setData] = useState([]);
+  const [recentPhones, setRecentPhones] = useState(recentPhonesInitial);
+
+  const handleRecentPhones = (phones) => {
+    setRecentPhones((prevPhones) => {
+      const isPhoneExist = prevPhones.some(
+        (phone) => phone.slug === phones.slug
+      );
+      if (isPhoneExist) return prevPhones;
+
+      const updatedPhones = [phones, ...prevPhones];
+      if (updatedPhones.length > 6) updatedPhones.pop();
+
+      localStorage.setItem("recentPhones", JSON.stringify(updatedPhones));
+
+      return updatedPhones;
+    });
+  };
 
   return (
     <div>
@@ -19,19 +39,39 @@ function App() {
           <Nav />
         </header>
         <Routes>
-          <Route path="/" element={<Home></Home>} />
+          <Route
+            path="/"
+            element={
+              <Home
+                recentPhones={recentPhones}
+                handleRecentPhones={handleRecentPhones}
+              ></Home>
+            }
+          />
           <Route
             path="/top-interest"
-            element={<TopInterest data={data} setData={setData}></TopInterest>}
+            element={
+              <TopInterest
+                handleRecentPhones={handleRecentPhones}
+              ></TopInterest>
+            }
           />
           <Route
             path="/latest-phones"
-            element={<LatestPhones data={data} setData={setData}></LatestPhones>}
+            element={
+              <LatestPhones
+                handleRecentPhones={handleRecentPhones}
+              ></LatestPhones>
+            }
           />
           <Route path="/brands" element={<Brands></Brands>}></Route>
           <Route
             path="/brands/:slug"
-            element={<BrandDetails></BrandDetails>}
+            element={
+              <BrandDetails
+                handleRecentPhones={handleRecentPhones}
+              ></BrandDetails>
+            }
           ></Route>
           <Route
             path="/phone/:slug"

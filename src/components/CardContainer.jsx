@@ -5,7 +5,8 @@ import "./Card.css";
 import { helpHttp } from "../helpers/helpHttp";
 import { Message } from "./Message";
 
-export const CardContainer = ({ data, setData, url }) => {
+export const CardContainer = ({ url, handleRecentPhones }) => {
+  const [data, setData] = useState([]);
   const [error, setError] = useState(null);
   const fetchApi = helpHttp();
 
@@ -75,6 +76,7 @@ export const CardContainer = ({ data, setData, url }) => {
             brand={phone.brand}
             releaseDate={phone.releaseDate}
             slug={phone.slug}
+            handleRecentPhones={handleRecentPhones}
           />
         ))
       ) : (

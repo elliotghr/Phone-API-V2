@@ -1,9 +1,9 @@
-import React from "react";
 import { useNavigate } from "react-router";
 
-export const Card = ({ name, image, brand, releaseDate = null, slug }) => {
+export const Card = ({ name, image, brand, releaseDate = null, slug, handleRecentPhones }) => {
   const navigate = useNavigate();
   const handleClick = () => {
+    handleRecentPhones({ name, image, brand, releaseDate, slug });
     navigate(`/phone/${slug}`);
   };
 

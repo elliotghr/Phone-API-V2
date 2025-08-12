@@ -1,11 +1,22 @@
-import React from "react";
+import React, { useState } from "react";
+import { Spin as Hamburger } from "hamburger-react";
 import { NavLink } from "react-router-dom";
 import "./Nav.css";
 
 export const Nav = () => {
+  const [isOpen, setOpen] = useState(false);
+
+  const handleToggle = () => {
+    console.log("object");
+    setOpen(!isOpen);
+  }
+
   return (
-    <nav>
+    <nav className={`nav ${isOpen ? "nav-open" : ""}`}>
       <ul>
+        <li className="hamburger" onClick={handleToggle}>
+          <Hamburger onClick={handleToggle}/>
+        </li>
         <li>
           <NavLink
             to="/"
