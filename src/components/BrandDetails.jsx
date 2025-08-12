@@ -62,8 +62,27 @@ export const BrandDetails = ({ handleRecentPhones }) => {
             })
             .then((newData) => {
               if (newData?.data?.phones && newData.data.phones.length != 0) {
+                // Crear una lista de promesas para obtener los detalles de cada teléfono
+                let phonesInfo = newData.data.phones.map((phone) => {
+                  return fetchApi.get(phone.detail).then((phoneData) => {
+                    try {
+                      return {
+                        image: phoneData.data.phone_images[0],
+                        name: phoneData.data.phone_name,
+                        brand: phoneData.data.brand,
+                        releaseDate: phoneData.data.release_date,
+                        slug: phone.slug,
+                      };
+                    } catch (error) {
+                      return undefined; // Retornar undefined si hay un error para filtrar después
+                    }
+                  });
+                });
+
                 setPage((prevPage) => prevPage + 1); // Incrementa la página
-                setData((prevData) => [...prevData, ...newData.data.phones]);
+                Promise.all(phonesInfo).then((phonesList) =>
+                  setData((prevData) => [...prevData, ...phonesList])
+                );
               } else {
                 setStopIntersection(true); // Detiene la intersección si no hay más datos
               }
