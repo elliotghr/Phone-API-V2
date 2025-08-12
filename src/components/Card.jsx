@@ -1,6 +1,9 @@
+import { useContext } from "react";
 import { useNavigate } from "react-router";
+import RecentPhonesContext from "../context/RecentPhonesContext";
 
-export const Card = ({ name, image, brand, releaseDate = null, slug, handleRecentPhones }) => {
+export const Card = ({ name, image, brand, releaseDate = null, slug }) => {
+  const { handleRecentPhones } = useContext(RecentPhonesContext);
   const navigate = useNavigate();
   const handleClick = () => {
     handleRecentPhones({ name, image, brand, releaseDate, slug });

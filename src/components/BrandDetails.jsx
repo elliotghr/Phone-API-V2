@@ -7,7 +7,7 @@ import { Loader } from "./Loader";
 import "./Brands.css";
 import "./Card.css";
 
-export const BrandDetails = ({ handleRecentPhones }) => {
+export const BrandDetails = () => {
   const [data, setData] = useState([]);
   const [page, setPage] = useState(1); // Estado para la página actual
   const [loading, setLoading] = useState(true); // Estado para el loading
@@ -141,7 +141,6 @@ export const BrandDetails = ({ handleRecentPhones }) => {
               brand={brand.brand}
               releaseDate={brand.releaseDate}
               slug={brand.slug}
-              handleRecentPhones={handleRecentPhones}
             ></Card>
           ))}
         <div style={style_loader}>{loading && <Loader />}</div>

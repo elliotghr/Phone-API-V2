@@ -1,7 +1,10 @@
+import { useContext } from "react";
 import { Card } from "../components/Card";
+import RecentPhonesContext from "../context/RecentPhonesContext";
 import "./Home.css";
 
-export const Home = ({ recentPhones, handleRecentPhones }) => {
+export const Home = () => {
+  const { recentPhones, handleRecentPhones } = useContext(RecentPhonesContext);
   return (
     <>
       <section className="home-content">
